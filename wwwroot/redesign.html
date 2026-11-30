@@ -10,33 +10,33 @@
     -->
     <style>
         :root {
-            --bg: #0f172a; --panel: #ffffff; --ink: #0f172a; --muted: #64748b;
-            --brand: #0d9488; --brand-ink: #ffffff; --accent: #f59e0b; --line: #e2e8f0;
-            --radius: 14px; --shadow: 0 10px 30px rgba(15, 23, 42, .10);
+            --bg: #111111; --panel: #ffffff; --ink: #1b1b1b; --muted: #6b5560;
+            --brand: #f4b6cf; --brand-ink: #111111; --accent: #111111; --line: #ecd3df;
+            --radius: 4px; --shadow: 0 10px 30px rgba(17, 17, 17, .08);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, sans-serif; background: #f1f5f9; color: var(--ink); min-height: 100vh; line-height: 1.55; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, sans-serif; background: #fde7f0; color: var(--ink); min-height: 100vh; line-height: 1.55; }
 
         /* Top bar */
-        .topbar { position: sticky; top: 0; z-index: 10; background: rgba(15,23,42,.96); backdrop-filter: blur(8px); color: #fff; padding: .9rem clamp(1rem,4vw,2.5rem); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .topbar { position: sticky; top: 0; z-index: 10; background: rgba(17,17,17,.97); backdrop-filter: blur(8px); color: #fff; padding: .9rem clamp(1rem,4vw,2.5rem); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
         .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.1rem; }
-        .brand .logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, var(--brand), #14b8a6); display: grid; place-items: center; color: #fff; font-weight: 800; }
+        .brand .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; color: #fff; font-weight: 800; }
         .topnav { margin-left: auto; display: flex; gap: .35rem; flex-wrap: wrap; }
-        .topnav a { color: #cbd5e1; text-decoration: none; padding: .5rem .85rem; border-radius: 9px; font-size: .95rem; transition: background .15s, color .15s; }
+        .topnav a { color: #f9d0e0; text-decoration: none; padding: .5rem .85rem; border-radius: 9px; font-size: .95rem; transition: background .15s, color .15s; }
         .topnav a:hover { background: rgba(255,255,255,.08); color: #fff; }
         .topnav a.active { background: var(--brand); color: var(--brand-ink); }
 
         /* Hero */
-        .hero { background: radial-gradient(1200px 400px at 10% -10%, #14b8a6 0%, transparent 60%), linear-gradient(135deg, #0f172a, #134e4a); color: #fff; padding: clamp(2rem,6vw,4rem) clamp(1rem,4vw,2.5rem); }
+        .hero { background: linear-gradient(135deg, #111111, #2a1a22); color: #fff; padding: clamp(2rem,6vw,4rem) clamp(1rem,4vw,2.5rem); }
         .hero-inner { max-width: 1100px; margin: 0 auto; }
-        .hero .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: #5eead4; font-weight: 700; }
+        .hero .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: #f4b6cf; font-weight: 700; }
         .hero h1 { font-size: clamp(1.8rem,4vw,2.8rem); margin: .4rem 0 .6rem; line-height: 1.15; }
-        .hero p { color: #cbd5e1; max-width: 60ch; }
+        .hero p { color: #f9d0e0; max-width: 60ch; }
         .hero-actions { margin-top: 1.5rem; display: flex; gap: .75rem; flex-wrap: wrap; }
         .btn { display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.15rem; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-size: .95rem; }
         .btn-primary { background: var(--brand); color: var(--brand-ink); }
-        .btn-primary:hover { background: #0f766e; }
+        .btn-primary:hover { background: #ec94b6; }
         .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
         .btn-ghost:hover { background: rgba(255,255,255,.08); }
 
@@ -55,21 +55,21 @@
         /* Feature cards */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.25rem; }
         .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; display: flex; flex-direction: column; gap: .6rem; transition: transform .15s, box-shadow .15s; }
-        .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(15,23,42,.14); }
-        .card .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--brand); }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(17,17,17,.14); }
+        .card .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: #111; background: var(--brand); }
         .card h3 { font-size: 1.1rem; }
         .card p { color: var(--muted); font-size: .92rem; flex: 1; }
-        .card a { color: var(--brand); text-decoration: none; font-weight: 600; }
+        .card a { color: #111; text-decoration: none; font-weight: 600; }
         .card a:hover { text-decoration: underline; }
         .step { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .5rem; }
-        .card.last .ico { background: var(--accent); }
+        .card.last .ico { background: var(--accent); color: #f4b6cf; }
 
         /* Order panel */
         .order { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
         .order ol { list-style: none; display: grid; gap: .75rem; }
         .order li { display: flex; align-items: center; gap: .85rem; }
-        .order .n { width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; flex: 0 0 30px; }
-        .order li.last .n { background: var(--accent); }
+        .order .n { width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #111; display: grid; place-items: center; font-weight: 700; flex: 0 0 30px; }
+        .order li.last .n { background: var(--accent); color: #f4b6cf; }
         .order .note { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
 
         footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: .88rem; }

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using IE3_P1.Repositories;
 using IE3_P1.Data;
 using Microsoft.Extensions.FileProviders;
 
@@ -13,16 +14,32 @@ builder.Services.AddDbContext<SqliteDbContext>(options =>
 
 // Allow hard-wired pages (http://localhost:8000) to call the API regardless of origin.
 builder.Services.AddCors(options =>
-    options.AddDefaultPolicy(policy => policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
+   options.AddDefaultPolicy(policy => policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
 
-builder.Services.AddControllers();
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        // camelCase keys (id, name, courseId...) and enums as text ("Male", "DoNotSpecify")
+        options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<ISubjectsRepository, SubjectsRepository>();
+builder.Services.AddScoped<IEnrollmentsRepository, EnrollmentsRepository>();
+builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
+builder.Services.AddScoped<IStudentsRepository, StudentsRepository>();
 builder.Services.AddSwaggerGen();
 
 
-
 var app = builder.Build();
+
+// Create / update the SQLite database automatically so the site works on a fresh machine.
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<SqliteDbContext>().Database.Migrate();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -42,7 +59,7 @@ if (Directory.Exists(repoRootWwwroot))
     app.UseDefaultFiles(new DefaultFilesOptions
     {
         FileProvider = new PhysicalFileProvider(repoRootWwwroot),
-        DefaultFileNames = new List<string> { "instructions.html", "index.html", "index.htm", "default.html", "default.htm" }
+        DefaultFileNames = new List<string> { "login.html", "index.html", "index.htm", "default.html", "default.htm" }
     });
     app.UseStaticFiles(new StaticFileOptions
     {
@@ -50,7 +67,11 @@ if (Directory.Exists(repoRootWwwroot))
     });
 }
 
-app.UseHttpsRedirection();
+// Only redirect to HTTPS outside Development: the hard-wired pages call http://localhost:8000.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors();                                          // hard-wired localhost:8000 pages can call API
 
